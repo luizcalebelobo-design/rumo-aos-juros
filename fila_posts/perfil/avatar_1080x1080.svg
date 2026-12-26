@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <rect width="1080" height="1080" fill="#0f172a"/>
+  <rect x="90" y="90" width="900" height="900" rx="180" fill="#047857"/>
+  <text x="540" y="615" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="380" font-weight="800" letter-spacing="-18">RJ</text>
+  <rect x="270" y="715" width="540" height="22" rx="11" fill="#34d399"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 500" width="1500" height="500">
+  <rect width="1500" height="500" fill="#0f172a"/>
+  <rect width="1500" height="16" fill="#10b981"/>
+  <circle cx="1320" cy="250" r="240" fill="#047857" opacity="0.18"/>
+  <circle cx="1320" cy="250" r="140" fill="#34d399" opacity="0.14"/>
+  <text x="96" y="190" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="34" font-weight="700" letter-spacing="2">RUMO AOS JUROS</text>
+  <text x="96" y="280" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="64" font-weight="800">A conta real da aposentadoria</text>
+  <text x="96" y="352" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="34">Líquido de IR + inflação · Aporte vs. Taxa · Escada de Contas</text>
+  <text x="96" y="420" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24">Conteúdo educacional · Não recomenda compra ou venda de ativos</text>
+</svg>

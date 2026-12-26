@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Painel v2 — Fila Anti-Ban + Cards SVG/PNG</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f8fafc, #0b1120);
+      --surface: light-dark(#ffffff, #111827);
+      --alt: light-dark(#f1f5f9, #1e293b);
+      --text: light-dark(#0f172a, #f1f5f9);
+      --muted: light-dark(#475569, #94a3b8);
+      --border: light-dark(#cbd5e1, #334155);
+      --accent: light-dark(#047857, #34d399);
+      --warn-bg: light-dark(#fef3c7, #3b2f0b);
+      --warn-text: light-dark(#78350f, #fde68a);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; accent-color: var(--accent); }
+    .wrap { max-inline-size: 920px; margin-inline: auto; padding: 1.5rem 1rem 3rem; }
+    h1 { margin: 0 0 0.4rem; font-size: 1.5rem; }
+    .sub { margin: 0 0 1rem; color: var(--muted); }
+    .alert { padding: 0.75rem 1rem; border-radius: 8px; background: var(--warn-bg); color: var(--warn-text); font-size: 0.87rem; margin-block-end: 1rem; }
+    .stats { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-block-end: 1.25rem; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 0.9rem; }
+    .post-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; margin-block-end: 1rem; }
+    .post-card.is-done { opacity: 0.56; }
+    .post-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-block-end: 0.45rem; }
+    .badge { padding: 0.15rem 0.45rem; border-radius: 6px; background: var(--alt); font-weight: 700; font-size: 0.75rem; }
+    .meta-text { color: var(--muted); font-size: 0.8rem; flex: 1; }
+    .done-check { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    h2 { margin: 0 0 0.5rem; font-size: 1rem; }
+    .post-text { margin: 0 0 0.7rem; padding: 0.75rem; border-radius: 8px; background: var(--alt); border: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; white-space: pre-wrap; }
+    .post-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .copy { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .copy-button { min-block-size: 36px; padding: 0.35rem 0.85rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+    .tip { font-size: 0.8rem; color: var(--accent); font-weight: 600; opacity: 0; transition: opacity 0.15s; }
+    .copy-button[data-copied] + .tip, .copy-button[data-failed] + .tip { opacity: 1; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Painel v2 — Fila Anti-Ban (36 posts + 12 cards prontos)</h1>
+    <p class="sub">Ângulos anti-guru (Aporte vs Taxa · Mordida do IR · Escada de Contas). Troque <code>https://luizcalebelobo-design.github.io/rumo-aos-juros/</code> pela URL final antes de postar.</p>
+    <p class="alert"><strong>Anti-Ban:</strong> poste manualmente 1 peça por dia útil (Seg/Qua/Sex). Sem bots. Nas primeiras 4 semanas há cards SVG prontos em <code>fila_posts/cards/</code> (no navegador via HTTP/GitHub você também baixa PNG direto).</p>
+    <div class="stats">
+      <strong>Progresso: <span id="done-count">0</span> / 36 postados</strong>
+      <button type="button" id="toggle-pending" class="copy-button">Mostrar só pendentes</button>
+    </div>
+    <section>
+        <article class="post-card" data-post-id="S01-P1">
+          <div class="post-meta">
+            <span class="badge">S01-P1</span>
+            <span class="meta-text">Semana 01 · 2026-12-28 · Duelo Aporte vs Taxa · X / Threads / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S01-P1">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>+R$ 150,00/mês vs +1% a.a. (10 anos)</h2>
+          <pre id="txt-S01-P1" class="post-text">Muita gente perde horas tentando achar um investimento que renda +1% a.a.
+
+Fiz a conta real (10 anos, já descontando 15% de IR e 4,5% de inflação):
+• R$ 450,00/mês em 10% a.a.: R$ 54.442,75
+• R$ 300,00/mês em 11% a.a.: R$ 38.056,47
+
+O aporte venceu por R$ 16.386,28.
+Nos primeiros anos, sua energia rende mais aumentando renda/aporte do que caçando taxa milagrosa.
+Faça o duelo com seus números: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S01-P1" aria-label="Copiar texto do post S01-P1">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            <a class="copy-button" href="cards/S01-P1.svg" target="_blank" rel="noopener">Abrir card</a><button type="button" class="copy-button btn-png" data-svg="cards/S01-P1.svg" data-name="S01-P1.png">Baixar PNG</button>
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S01-P2">
+          <div class="post-meta">
+            <span class="badge">S01-P2</span>
+            <span class="meta-text">Semana 01 · 2026-12-30 · Bruto vs Líquido Real · Instagram / X / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S01-P2">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>R$ 300,00/mês por 20 anos: vitrine vs realidade</h2>
+          <pre id="txt-S01-P2" class="post-text">Cuidado com calculadora que só mostra juros brutos.
+
+Aportando R$ 300,00/mês por 20 anos (10% a.a. nominal hipotético):
+• Número de vitrine (bruto nominal): R$ 215.477,77
+• Mordida do IR (15% sobre lucro nominal): -R$ 21.521,67
+• O que sobra em poder de compra de HOJE: R$ 80.422,51
+
+Planeje sua aposentadoria em reais de hoje, não em número inflado.
+Simulador grátis (líquido de IR + inflação): https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S01-P2" aria-label="Copiar texto do post S01-P2">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            <a class="copy-button" href="cards/S01-P2.svg" target="_blank" rel="noopener">Abrir card</a><button type="button" class="copy-button btn-png" data-svg="cards/S01-P2.svg" data-name="S01-P2.png">Baixar PNG</button>
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S01-P3">
+          <div class="post-meta">
+            <span class="badge">S01-P3</span>
+            <span class="meta-text">Semana 01 · 2027-01-01 · Escada de Contas · Instagram / Threads / Shorts (texto)</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S01-P3">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>Quanto para os juros pagarem: Internet + celular</h2>
+          <pre id="txt-S01-P3" class="post-text">Esquece &#x27;juntar R$ 1 milhão&#x27; por um segundo.
+Quanto patrimônio real você precisa para os juros pagarem só uma conta fixa: Internet + celular (R$ 150,00/mês)?
+
+• Regra de retirada 4% a.a.: R$ 45.000,00 (em reais de hoje)
+• Aportando R$ 300,00/mês líquidos de IR e inflação: ~13 anos
+
+Aposentadoria fica real quando você conquista uma conta de cada vez.
+Monte sua escada de contas grátis: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S01-P3" aria-label="Copiar texto do post S01-P3">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            <a class="copy-button" href="cards/S01-P3.svg" target="_blank" rel="noopener">Abrir card</a><button type="button" class="copy-button btn-png" data-svg="cards/S01-P3.svg" data-name="S01-P3.png">Baixar PNG</button>
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S02-P1">
+          <div class="post-meta">
+            <span class="badge">S02-P1</span>
+            <span class="meta-text">Semana 02 · 2027-01-04 · Duelo Aporte vs Taxa · X / Threads / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S02-P1">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>+R$ 200,00/mês vs +1% a.a. (15 anos)</h2>
+          <pre id="txt-S02-P1" class="post-text">Muita gente perde horas tentando achar um investimento que renda +1% a.a.
+
+Fiz a conta real (15 anos, já descontando 15% de IR e 4,5% de inflação):
+• R$ 600,00/mês em 10% a.a.: R$ 113.371,78
+• R$ 400,00/mês em 11% a.a.: R$ 81.702,66
+
+O aporte venceu por R$ 31.669,12.
+Nos primeiros anos, sua energia rende mais aumentando renda/aporte do que caçando taxa milagrosa.
+Faça o duelo com seus números: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S02-P1" aria-label="Copiar texto do post S02-P1">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            <a class="copy-button" href="cards/S02-P1.svg" target="_blank" rel="noopener">Abrir card</a><button type="button" class="copy-button btn-png" data-svg="cards/S02-P1.svg" data-name="S02-P1.png">Baixar PNG</button>
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S02-P2">
+          <div class="post-meta">
+            <span class="badge">S02-P2</span>
+            <span class="meta-text">Semana 02 · 2027-01-06 · Bruto vs Líquido Real · Instagram / X / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S02-P2">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>R$ 400,00/mês por 25 anos: vitrine vs realidade</h2>
+          <pre id="txt-S02-P2" class="post-text">Cuidado com calculadora que só mostra juros brutos.
+
+Aportando R$ 400,00/mês por 25 anos (10% a.a. nominal hipotético):
+• Número de vitrine (bruto nominal): R$ 493.329,96
+• Mordida do IR (15% sobre lucro nominal): -R$ 55.999,49
+• O que sobra em poder de compra de HOJE: R$ 145.513,23
+
+Planeje sua aposentadoria em reais de hoje, não em número inflado.
+Simulador grátis (líquido de IR + inflação): https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S02-P2" aria-label="Copiar texto do post S02-P2">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            <a class="copy-button" href="cards/S02-P2.svg" target="_blank" rel="noopener">Abrir card</a><button type="button" class="copy-button btn-png" data-svg="cards/S02-P2.svg" data-name="S02-P2.png">Baixar PNG</button>
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S02-P3">
+          <div class="post-meta">
+            <span class="badge">S02-P3</span>
+            <span class="meta-text">Semana 02 · 2027-01-08 · Escada de Contas · Instagram / Threads / Shorts (texto)</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S02-P3">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>Quanto para os juros pagarem: Luz + água + gás</h2>
+          <pre id="txt-S02-P3" class="post-text">Esquece &#x27;juntar R$ 1 milhão&#x27; por um segundo.
+Quanto patrimônio real você precisa para os juros pagarem só uma conta fixa: Luz + água + gás (R$ 350,00/mês)?
+
+• Regra de retirada 4% a.a.: R$ 105.000,00 (em reais de hoje)
+• Aportando R$ 400,00/mês líquidos de IR e inflação: ~20 anos
+
+Aposentadoria fica real quando você conquista uma conta de cada vez.
+Monte sua escada de contas grátis: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S02-P3" aria-label="Copiar texto do post S02-P3">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            <a class="copy-button" href="cards/S02-P3.svg" target="_blank" rel="noopener">Abrir card</a><button type="button" class="copy-button btn-png" data-svg="cards/S02-P3.svg" data-name="S02-P3.png">Baixar PNG</button>
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S03-P1">
+          <div class="post-meta">
+            <span class="badge">S03-P1</span>
+            <span class="meta-text">Semana 03 · 2027-01-11 · Duelo Aporte vs Taxa · X / Threads / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S03-P1">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>+R$ 250,00/mês vs +1% a.a. (20 anos)</h2>
+          <pre id="txt-S03-P1" class="post-text">Muita gente perde horas tentando achar um investimento que renda +1% a.a.
+
+Fiz a conta real (20 anos, já descontando 15% de IR e 4,5% de inflação):
+• R$ 750,00/mês em 10% a.a.: R$ 201.056,28
+• R$ 500,00/mês em 11% a.a.: R$ 149.947,96
+
+O aporte venceu por R$ 51.108,32.
+Nos primeiros anos, sua energia rende mais aumentando renda/aporte do que caçando taxa milagrosa.
+Faça o duelo com seus números: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S03-P1" aria-label="Copiar texto do post S03-P1">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            <a class="copy-button" href="cards/S03-P1.svg" target="_blank" rel="noopener">Abrir card</a><button type="button" class="copy-button btn-png" data-svg="cards/S03-P1.svg" data-name="S03-P1.png">Baixar PNG</button>
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S03-P2">
+          <div class="post-meta">
+            <span class="badge">S03-P2</span>
+            <span class="meta-text">Semana 03 · 2027-01-13 · Bruto vs Líquido Real · Instagram / X / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S03-P2">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>R$ 500,00/mês por 20 anos: vitrine vs realidade</h2>
+          <pre id="txt-S03-P2" class="post-text">Cuidado com calculadora que só mostra juros brutos.
+
+Aportando R$ 500,00/mês por 20 anos (10% a.a. nominal hipotético):
+• Número de vitrine (bruto nominal): R$ 359.129,61
+• Mordida do IR (15% sobre lucro nominal): -R$ 35.869,44
+• O que sobra em poder de compra de HOJE: R$ 134.037,52
+
+Planeje sua aposentadoria em reais de hoje, não em número inflado.
+Simulador grátis (líquido de IR + inflação): https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S03-P2" aria-label="Copiar texto do post S03-P2">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            <a class="copy-button" href="cards/S03-P2.svg" target="_blank" rel="noopener">Abrir card</a><button type="button" class="copy-button btn-png" data-svg="cards/S03-P2.svg" data-name="S03-P2.png">Baixar PNG</button>
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S03-P3">
+          <div class="post-meta">
+            <span class="badge">S03-P3</span>
+            <span class="meta-text">Semana 03 · 2027-01-15 · Escada de Contas · Instagram / Threads / Shorts (texto)</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S03-P3">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>Quanto para os juros pagarem: Mercado básico</h2>
+          <pre id="txt-S03-P3" class="post-text">Esquece &#x27;juntar R$ 1 milhão&#x27; por um segundo.
+Quanto patrimônio real você precisa para os juros pagarem só uma conta fixa: Mercado básico (R$ 900,00/mês)?
+
+• Regra de retirada 4% a.a.: R$ 270.000,00 (em reais de hoje)
+• Aportando R$ 500,00/mês líquidos de IR e inflação: ~33 anos
+
+Aposentadoria fica real quando você conquista uma conta de cada vez.
+Monte sua escada de contas grátis: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S03-P3" aria-label="Copiar texto do post S03-P3">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            <a class="copy-button" href="cards/S03-P3.svg" target="_blank" rel="noopener">Abrir card</a><button type="button" class="copy-button btn-png" data-svg="cards/S03-P3.svg" data-name="S03-P3.png">Baixar PNG</button>
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S04-P1">
+          <div class="post-meta">
+            <span class="badge">S04-P1</span>
+            <span class="meta-text">Semana 04 · 2027-01-18 · Duelo Aporte vs Taxa · X / Threads / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S04-P1">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>+R$ 300,00/mês vs +1% a.a. (25 anos)</h2>
+          <pre id="txt-S04-P1" class="post-text">Muita gente perde horas tentando achar um investimento que renda +1% a.a.
+
+Fiz a conta real (25 anos, já descontando 15% de IR e 4,5% de inflação):
+• R$ 900,00/mês em 10% a.a.: R$ 327.404,76
+• R$ 600,00/mês em 11% a.a.: R$ 253.489,67
+
+O aporte venceu por R$ 73.915,09.
+Nos primeiros anos, sua energia rende mais aumentando renda/aporte do que caçando taxa milagrosa.
+Faça o duelo com seus números: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S04-P1" aria-label="Copiar texto do post S04-P1">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            <a class="copy-button" href="cards/S04-P1.svg" target="_blank" rel="noopener">Abrir card</a><button type="button" class="copy-button btn-png" data-svg="cards/S04-P1.svg" data-name="S04-P1.png">Baixar PNG</button>
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S04-P2">
+          <div class="post-meta">
+            <span class="badge">S04-P2</span>
+            <span class="meta-text">Semana 04 · 2027-01-20 · Bruto vs Líquido Real · Instagram / X / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S04-P2">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>R$ 600,00/mês por 25 anos: vitrine vs realidade</h2>
+          <pre id="txt-S04-P2" class="post-text">Cuidado com calculadora que só mostra juros brutos.
+
+Aportando R$ 600,00/mês por 25 anos (10% a.a. nominal hipotético):
+• Número de vitrine (bruto nominal): R$ 739.994,94
+• Mordida do IR (15% sobre lucro nominal): -R$ 83.999,24
+• O que sobra em poder de compra de HOJE: R$ 218.269,84
+
+Planeje sua aposentadoria em reais de hoje, não em número inflado.
+Simulador grátis (líquido de IR + inflação): https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S04-P2" aria-label="Copiar texto do post S04-P2">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            <a class="copy-button" href="cards/S04-P2.svg" target="_blank" rel="noopener">Abrir card</a><button type="button" class="copy-button btn-png" data-svg="cards/S04-P2.svg" data-name="S04-P2.png">Baixar PNG</button>
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S04-P3">
+          <div class="post-meta">
+            <span class="badge">S04-P3</span>
+            <span class="meta-text">Semana 04 · 2027-01-22 · Escada de Contas · Instagram / Threads / Shorts (texto)</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S04-P3">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>Quanto para os juros pagarem: Moradia / aluguel</h2>
+          <pre id="txt-S04-P3" class="post-text">Esquece &#x27;juntar R$ 1 milhão&#x27; por um segundo.
+Quanto patrimônio real você precisa para os juros pagarem só uma conta fixa: Moradia / aluguel (R$ 1.800,00/mês)?
+
+• Regra de retirada 4% a.a.: R$ 540.000,00 (em reais de hoje)
+• Aportando R$ 600,00/mês líquidos de IR e inflação: ~42 anos
+
+Aposentadoria fica real quando você conquista uma conta de cada vez.
+Monte sua escada de contas grátis: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S04-P3" aria-label="Copiar texto do post S04-P3">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            <a class="copy-button" href="cards/S04-P3.svg" target="_blank" rel="noopener">Abrir card</a><button type="button" class="copy-button btn-png" data-svg="cards/S04-P3.svg" data-name="S04-P3.png">Baixar PNG</button>
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S05-P1">
+          <div class="post-meta">
+            <span class="badge">S05-P1</span>
+            <span class="meta-text">Semana 05 · 2027-01-25 · Duelo Aporte vs Taxa · X / Threads / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S05-P1">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>+R$ 150,00/mês vs +1% a.a. (10 anos)</h2>
+          <pre id="txt-S05-P1" class="post-text">Muita gente perde horas tentando achar um investimento que renda +1% a.a.
+
+Fiz a conta real (10 anos, já descontando 15% de IR e 4,5% de inflação):
+• R$ 850,00/mês em 10% a.a.: R$ 102.836,30
+• R$ 700,00/mês em 11% a.a.: R$ 88.798,43
+
+O aporte venceu por R$ 14.037,87.
+Nos primeiros anos, sua energia rende mais aumentando renda/aporte do que caçando taxa milagrosa.
+Faça o duelo com seus números: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S05-P1" aria-label="Copiar texto do post S05-P1">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S05-P2">
+          <div class="post-meta">
+            <span class="badge">S05-P2</span>
+            <span class="meta-text">Semana 05 · 2027-01-27 · Bruto vs Líquido Real · Instagram / X / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S05-P2">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>R$ 700,00/mês por 20 anos: vitrine vs realidade</h2>
+          <pre id="txt-S05-P2" class="post-text">Cuidado com calculadora que só mostra juros brutos.
+
+Aportando R$ 700,00/mês por 20 anos (10% a.a. nominal hipotético):
+• Número de vitrine (bruto nominal): R$ 502.781,46
+• Mordida do IR (15% sobre lucro nominal): -R$ 50.217,22
+• O que sobra em poder de compra de HOJE: R$ 187.652,53
+
+Planeje sua aposentadoria em reais de hoje, não em número inflado.
+Simulador grátis (líquido de IR + inflação): https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S05-P2" aria-label="Copiar texto do post S05-P2">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S05-P3">
+          <div class="post-meta">
+            <span class="badge">S05-P3</span>
+            <span class="meta-text">Semana 05 · 2027-01-29 · Escada de Contas · Instagram / Threads / Shorts (texto)</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S05-P3">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>Quanto para os juros pagarem: Custo de vida completo</h2>
+          <pre id="txt-S05-P3" class="post-text">Esquece &#x27;juntar R$ 1 milhão&#x27; por um segundo.
+Quanto patrimônio real você precisa para os juros pagarem só uma conta fixa: Custo de vida completo (R$ 3.500,00/mês)?
+
+• Regra de retirada 4% a.a.: R$ 1.050.000,00 (em reais de hoje)
+• Aportando R$ 700,00/mês líquidos de IR e inflação: ~52 anos
+
+Aposentadoria fica real quando você conquista uma conta de cada vez.
+Monte sua escada de contas grátis: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S05-P3" aria-label="Copiar texto do post S05-P3">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S06-P1">
+          <div class="post-meta">
+            <span class="badge">S06-P1</span>
+            <span class="meta-text">Semana 06 · 2027-02-01 · Duelo Aporte vs Taxa · X / Threads / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S06-P1">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>+R$ 200,00/mês vs +1% a.a. (15 anos)</h2>
+          <pre id="txt-S06-P1" class="post-text">Muita gente perde horas tentando achar um investimento que renda +1% a.a.
+
+Fiz a conta real (15 anos, já descontando 15% de IR e 4,5% de inflação):
+• R$ 1.000,00/mês em 10% a.a.: R$ 188.952,97
+• R$ 800,00/mês em 11% a.a.: R$ 163.405,31
+
+O aporte venceu por R$ 25.547,66.
+Nos primeiros anos, sua energia rende mais aumentando renda/aporte do que caçando taxa milagrosa.
+Faça o duelo com seus números: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S06-P1" aria-label="Copiar texto do post S06-P1">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S06-P2">
+          <div class="post-meta">
+            <span class="badge">S06-P2</span>
+            <span class="meta-text">Semana 06 · 2027-02-03 · Bruto vs Líquido Real · Instagram / X / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S06-P2">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>R$ 800,00/mês por 25 anos: vitrine vs realidade</h2>
+          <pre id="txt-S06-P2" class="post-text">Cuidado com calculadora que só mostra juros brutos.
+
+Aportando R$ 800,00/mês por 25 anos (10% a.a. nominal hipotético):
+• Número de vitrine (bruto nominal): R$ 986.659,92
+• Mordida do IR (15% sobre lucro nominal): -R$ 111.998,99
+• O que sobra em poder de compra de HOJE: R$ 291.026,45
+
+Planeje sua aposentadoria em reais de hoje, não em número inflado.
+Simulador grátis (líquido de IR + inflação): https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S06-P2" aria-label="Copiar texto do post S06-P2">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S06-P3">
+          <div class="post-meta">
+            <span class="badge">S06-P3</span>
+            <span class="meta-text">Semana 06 · 2027-02-05 · Escada de Contas · Instagram / Threads / Shorts (texto)</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S06-P3">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>Quanto para os juros pagarem: Internet + celular</h2>
+          <pre id="txt-S06-P3" class="post-text">Esquece &#x27;juntar R$ 1 milhão&#x27; por um segundo.
+Quanto patrimônio real você precisa para os juros pagarem só uma conta fixa: Internet + celular (R$ 150,00/mês)?
+
+• Regra de retirada 4% a.a.: R$ 45.000,00 (em reais de hoje)
+• Aportando R$ 800,00/mês líquidos de IR e inflação: ~5 anos
+
+Aposentadoria fica real quando você conquista uma conta de cada vez.
+Monte sua escada de contas grátis: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S06-P3" aria-label="Copiar texto do post S06-P3">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S07-P1">
+          <div class="post-meta">
+            <span class="badge">S07-P1</span>
+            <span class="meta-text">Semana 07 · 2027-02-08 · Duelo Aporte vs Taxa · X / Threads / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S07-P1">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>+R$ 250,00/mês vs +1% a.a. (20 anos)</h2>
+          <pre id="txt-S07-P1" class="post-text">Muita gente perde horas tentando achar um investimento que renda +1% a.a.
+
+Fiz a conta real (20 anos, já descontando 15% de IR e 4,5% de inflação):
+• R$ 1.250,00/mês em 10% a.a.: R$ 335.093,81
+• R$ 1.000,00/mês em 11% a.a.: R$ 299.895,92
+
+O aporte venceu por R$ 35.197,89.
+Nos primeiros anos, sua energia rende mais aumentando renda/aporte do que caçando taxa milagrosa.
+Faça o duelo com seus números: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S07-P1" aria-label="Copiar texto do post S07-P1">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S07-P2">
+          <div class="post-meta">
+            <span class="badge">S07-P2</span>
+            <span class="meta-text">Semana 07 · 2027-02-10 · Bruto vs Líquido Real · Instagram / X / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S07-P2">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>R$ 1.000,00/mês por 20 anos: vitrine vs realidade</h2>
+          <pre id="txt-S07-P2" class="post-text">Cuidado com calculadora que só mostra juros brutos.
+
+Aportando R$ 1.000,00/mês por 20 anos (10% a.a. nominal hipotético):
+• Número de vitrine (bruto nominal): R$ 718.259,23
+• Mordida do IR (15% sobre lucro nominal): -R$ 71.738,88
+• O que sobra em poder de compra de HOJE: R$ 268.075,04
+
+Planeje sua aposentadoria em reais de hoje, não em número inflado.
+Simulador grátis (líquido de IR + inflação): https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S07-P2" aria-label="Copiar texto do post S07-P2">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S07-P3">
+          <div class="post-meta">
+            <span class="badge">S07-P3</span>
+            <span class="meta-text">Semana 07 · 2027-02-12 · Escada de Contas · Instagram / Threads / Shorts (texto)</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S07-P3">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>Quanto para os juros pagarem: Luz + água + gás</h2>
+          <pre id="txt-S07-P3" class="post-text">Esquece &#x27;juntar R$ 1 milhão&#x27; por um segundo.
+Quanto patrimônio real você precisa para os juros pagarem só uma conta fixa: Luz + água + gás (R$ 350,00/mês)?
+
+• Regra de retirada 4% a.a.: R$ 105.000,00 (em reais de hoje)
+• Aportando R$ 1.000,00/mês líquidos de IR e inflação: ~9 anos
+
+Aposentadoria fica real quando você conquista uma conta de cada vez.
+Monte sua escada de contas grátis: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S07-P3" aria-label="Copiar texto do post S07-P3">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S08-P1">
+          <div class="post-meta">
+            <span class="badge">S08-P1</span>
+            <span class="meta-text">Semana 08 · 2027-02-15 · Duelo Aporte vs Taxa · X / Threads / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S08-P1">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>+R$ 300,00/mês vs +1% a.a. (25 anos)</h2>
+          <pre id="txt-S08-P1" class="post-text">Muita gente perde horas tentando achar um investimento que renda +1% a.a.
+
+Fiz a conta real (25 anos, já descontando 15% de IR e 4,5% de inflação):
+• R$ 1.500,00/mês em 10% a.a.: R$ 545.674,60
+• R$ 1.200,00/mês em 11% a.a.: R$ 506.979,34
+
+O aporte venceu por R$ 38.695,26.
+Nos primeiros anos, sua energia rende mais aumentando renda/aporte do que caçando taxa milagrosa.
+Faça o duelo com seus números: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S08-P1" aria-label="Copiar texto do post S08-P1">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S08-P2">
+          <div class="post-meta">
+            <span class="badge">S08-P2</span>
+            <span class="meta-text">Semana 08 · 2027-02-17 · Bruto vs Líquido Real · Instagram / X / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S08-P2">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>R$ 1.200,00/mês por 25 anos: vitrine vs realidade</h2>
+          <pre id="txt-S08-P2" class="post-text">Cuidado com calculadora que só mostra juros brutos.
+
+Aportando R$ 1.200,00/mês por 25 anos (10% a.a. nominal hipotético):
+• Número de vitrine (bruto nominal): R$ 1.479.989,88
+• Mordida do IR (15% sobre lucro nominal): -R$ 167.998,48
+• O que sobra em poder de compra de HOJE: R$ 436.539,68
+
+Planeje sua aposentadoria em reais de hoje, não em número inflado.
+Simulador grátis (líquido de IR + inflação): https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S08-P2" aria-label="Copiar texto do post S08-P2">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S08-P3">
+          <div class="post-meta">
+            <span class="badge">S08-P3</span>
+            <span class="meta-text">Semana 08 · 2027-02-19 · Escada de Contas · Instagram / Threads / Shorts (texto)</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S08-P3">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>Quanto para os juros pagarem: Mercado básico</h2>
+          <pre id="txt-S08-P3" class="post-text">Esquece &#x27;juntar R$ 1 milhão&#x27; por um segundo.
+Quanto patrimônio real você precisa para os juros pagarem só uma conta fixa: Mercado básico (R$ 900,00/mês)?
+
+• Regra de retirada 4% a.a.: R$ 270.000,00 (em reais de hoje)
+• Aportando R$ 1.200,00/mês líquidos de IR e inflação: ~18 anos
+
+Aposentadoria fica real quando você conquista uma conta de cada vez.
+Monte sua escada de contas grátis: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S08-P3" aria-label="Copiar texto do post S08-P3">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S09-P1">
+          <div class="post-meta">
+            <span class="badge">S09-P1</span>
+            <span class="meta-text">Semana 09 · 2027-02-22 · Duelo Aporte vs Taxa · X / Threads / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S09-P1">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>+R$ 150,00/mês vs +1% a.a. (10 anos)</h2>
+          <pre id="txt-S09-P1" class="post-text">Muita gente perde horas tentando achar um investimento que renda +1% a.a.
+
+Fiz a conta real (10 anos, já descontando 15% de IR e 4,5% de inflação):
+• R$ 1.650,00/mês em 10% a.a.: R$ 199.623,41
+• R$ 1.500,00/mês em 11% a.a.: R$ 190.282,35
+
+O aporte venceu por R$ 9.341,06.
+Nos primeiros anos, sua energia rende mais aumentando renda/aporte do que caçando taxa milagrosa.
+Faça o duelo com seus números: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S09-P1" aria-label="Copiar texto do post S09-P1">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S09-P2">
+          <div class="post-meta">
+            <span class="badge">S09-P2</span>
+            <span class="meta-text">Semana 09 · 2027-02-24 · Bruto vs Líquido Real · Instagram / X / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S09-P2">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>R$ 1.500,00/mês por 20 anos: vitrine vs realidade</h2>
+          <pre id="txt-S09-P2" class="post-text">Cuidado com calculadora que só mostra juros brutos.
+
+Aportando R$ 1.500,00/mês por 20 anos (10% a.a. nominal hipotético):
+• Número de vitrine (bruto nominal): R$ 1.077.388,84
+• Mordida do IR (15% sobre lucro nominal): -R$ 107.608,33
+• O que sobra em poder de compra de HOJE: R$ 402.112,57
+
+Planeje sua aposentadoria em reais de hoje, não em número inflado.
+Simulador grátis (líquido de IR + inflação): https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S09-P2" aria-label="Copiar texto do post S09-P2">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S09-P3">
+          <div class="post-meta">
+            <span class="badge">S09-P3</span>
+            <span class="meta-text">Semana 09 · 2027-02-26 · Escada de Contas · Instagram / Threads / Shorts (texto)</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S09-P3">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>Quanto para os juros pagarem: Moradia / aluguel</h2>
+          <pre id="txt-S09-P3" class="post-text">Esquece &#x27;juntar R$ 1 milhão&#x27; por um segundo.
+Quanto patrimônio real você precisa para os juros pagarem só uma conta fixa: Moradia / aluguel (R$ 1.800,00/mês)?
+
+• Regra de retirada 4% a.a.: R$ 540.000,00 (em reais de hoje)
+• Aportando R$ 1.500,00/mês líquidos de IR e inflação: ~25 anos
+
+Aposentadoria fica real quando você conquista uma conta de cada vez.
+Monte sua escada de contas grátis: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S09-P3" aria-label="Copiar texto do post S09-P3">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S10-P1">
+          <div class="post-meta">
+            <span class="badge">S10-P1</span>
+            <span class="meta-text">Semana 10 · 2027-03-01 · Duelo Aporte vs Taxa · X / Threads / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S10-P1">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>+R$ 200,00/mês vs +1% a.a. (15 anos)</h2>
+          <pre id="txt-S10-P1" class="post-text">Muita gente perde horas tentando achar um investimento que renda +1% a.a.
+
+Fiz a conta real (15 anos, já descontando 15% de IR e 4,5% de inflação):
+• R$ 2.200,00/mês em 10% a.a.: R$ 415.696,54
+• R$ 2.000,00/mês em 11% a.a.: R$ 408.513,28
+
+O aporte venceu por R$ 7.183,26.
+Nos primeiros anos, sua energia rende mais aumentando renda/aporte do que caçando taxa milagrosa.
+Faça o duelo com seus números: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S10-P1" aria-label="Copiar texto do post S10-P1">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S10-P2">
+          <div class="post-meta">
+            <span class="badge">S10-P2</span>
+            <span class="meta-text">Semana 10 · 2027-03-03 · Bruto vs Líquido Real · Instagram / X / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S10-P2">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>R$ 2.000,00/mês por 25 anos: vitrine vs realidade</h2>
+          <pre id="txt-S10-P2" class="post-text">Cuidado com calculadora que só mostra juros brutos.
+
+Aportando R$ 2.000,00/mês por 25 anos (10% a.a. nominal hipotético):
+• Número de vitrine (bruto nominal): R$ 2.466.649,80
+• Mordida do IR (15% sobre lucro nominal): -R$ 279.997,47
+• O que sobra em poder de compra de HOJE: R$ 727.566,13
+
+Planeje sua aposentadoria em reais de hoje, não em número inflado.
+Simulador grátis (líquido de IR + inflação): https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S10-P2" aria-label="Copiar texto do post S10-P2">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S10-P3">
+          <div class="post-meta">
+            <span class="badge">S10-P3</span>
+            <span class="meta-text">Semana 10 · 2027-03-05 · Escada de Contas · Instagram / Threads / Shorts (texto)</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S10-P3">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>Quanto para os juros pagarem: Custo de vida completo</h2>
+          <pre id="txt-S10-P3" class="post-text">Esquece &#x27;juntar R$ 1 milhão&#x27; por um segundo.
+Quanto patrimônio real você precisa para os juros pagarem só uma conta fixa: Custo de vida completo (R$ 3.500,00/mês)?
+
+• Regra de retirada 4% a.a.: R$ 1.050.000,00 (em reais de hoje)
+• Aportando R$ 2.000,00/mês líquidos de IR e inflação: ~32 anos
+
+Aposentadoria fica real quando você conquista uma conta de cada vez.
+Monte sua escada de contas grátis: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S10-P3" aria-label="Copiar texto do post S10-P3">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S11-P1">
+          <div class="post-meta">
+            <span class="badge">S11-P1</span>
+            <span class="meta-text">Semana 11 · 2027-03-08 · Duelo Aporte vs Taxa · X / Threads / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S11-P1">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>+R$ 250,00/mês vs +1% a.a. (20 anos)</h2>
+          <pre id="txt-S11-P1" class="post-text">Muita gente perde horas tentando achar um investimento que renda +1% a.a.
+
+Fiz a conta real (20 anos, já descontando 15% de IR e 4,5% de inflação):
+• R$ 600,00/mês em 10% a.a.: R$ 160.845,03
+• R$ 350,00/mês em 11% a.a.: R$ 104.963,57
+
+O aporte venceu por R$ 55.881,46.
+Nos primeiros anos, sua energia rende mais aumentando renda/aporte do que caçando taxa milagrosa.
+Faça o duelo com seus números: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S11-P1" aria-label="Copiar texto do post S11-P1">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S11-P2">
+          <div class="post-meta">
+            <span class="badge">S11-P2</span>
+            <span class="meta-text">Semana 11 · 2027-03-10 · Bruto vs Líquido Real · Instagram / X / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S11-P2">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>R$ 350,00/mês por 20 anos: vitrine vs realidade</h2>
+          <pre id="txt-S11-P2" class="post-text">Cuidado com calculadora que só mostra juros brutos.
+
+Aportando R$ 350,00/mês por 20 anos (10% a.a. nominal hipotético):
+• Número de vitrine (bruto nominal): R$ 251.390,73
+• Mordida do IR (15% sobre lucro nominal): -R$ 25.108,61
+• O que sobra em poder de compra de HOJE: R$ 93.826,27
+
+Planeje sua aposentadoria em reais de hoje, não em número inflado.
+Simulador grátis (líquido de IR + inflação): https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S11-P2" aria-label="Copiar texto do post S11-P2">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S11-P3">
+          <div class="post-meta">
+            <span class="badge">S11-P3</span>
+            <span class="meta-text">Semana 11 · 2027-03-12 · Escada de Contas · Instagram / Threads / Shorts (texto)</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S11-P3">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>Quanto para os juros pagarem: Internet + celular</h2>
+          <pre id="txt-S11-P3" class="post-text">Esquece &#x27;juntar R$ 1 milhão&#x27; por um segundo.
+Quanto patrimônio real você precisa para os juros pagarem só uma conta fixa: Internet + celular (R$ 150,00/mês)?
+
+• Regra de retirada 4% a.a.: R$ 45.000,00 (em reais de hoje)
+• Aportando R$ 350,00/mês líquidos de IR e inflação: ~11 anos
+
+Aposentadoria fica real quando você conquista uma conta de cada vez.
+Monte sua escada de contas grátis: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S11-P3" aria-label="Copiar texto do post S11-P3">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S12-P1">
+          <div class="post-meta">
+            <span class="badge">S12-P1</span>
+            <span class="meta-text">Semana 12 · 2027-03-15 · Duelo Aporte vs Taxa · X / Threads / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S12-P1">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>+R$ 300,00/mês vs +1% a.a. (25 anos)</h2>
+          <pre id="txt-S12-P1" class="post-text">Muita gente perde horas tentando achar um investimento que renda +1% a.a.
+
+Fiz a conta real (25 anos, já descontando 15% de IR e 4,5% de inflação):
+• R$ 750,00/mês em 10% a.a.: R$ 272.837,30
+• R$ 450,00/mês em 11% a.a.: R$ 190.117,25
+
+O aporte venceu por R$ 82.720,05.
+Nos primeiros anos, sua energia rende mais aumentando renda/aporte do que caçando taxa milagrosa.
+Faça o duelo com seus números: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S12-P1" aria-label="Copiar texto do post S12-P1">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S12-P2">
+          <div class="post-meta">
+            <span class="badge">S12-P2</span>
+            <span class="meta-text">Semana 12 · 2027-03-17 · Bruto vs Líquido Real · Instagram / X / LinkedIn</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S12-P2">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>R$ 450,00/mês por 25 anos: vitrine vs realidade</h2>
+          <pre id="txt-S12-P2" class="post-text">Cuidado com calculadora que só mostra juros brutos.
+
+Aportando R$ 450,00/mês por 25 anos (10% a.a. nominal hipotético):
+• Número de vitrine (bruto nominal): R$ 554.996,20
+• Mordida do IR (15% sobre lucro nominal): -R$ 62.999,43
+• O que sobra em poder de compra de HOJE: R$ 163.702,38
+
+Planeje sua aposentadoria em reais de hoje, não em número inflado.
+Simulador grátis (líquido de IR + inflação): https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S12-P2" aria-label="Copiar texto do post S12-P2">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article>
+        <article class="post-card" data-post-id="S12-P3">
+          <div class="post-meta">
+            <span class="badge">S12-P3</span>
+            <span class="meta-text">Semana 12 · 2027-03-19 · Escada de Contas · Instagram / Threads / Shorts (texto)</span>
+            <label class="done-check">
+              <input type="checkbox" class="post-done" data-id="S12-P3">
+              <span>Já postei</span>
+            </label>
+          </div>
+          <h2>Quanto para os juros pagarem: Luz + água + gás</h2>
+          <pre id="txt-S12-P3" class="post-text">Esquece &#x27;juntar R$ 1 milhão&#x27; por um segundo.
+Quanto patrimônio real você precisa para os juros pagarem só uma conta fixa: Luz + água + gás (R$ 350,00/mês)?
+
+• Regra de retirada 4% a.a.: R$ 105.000,00 (em reais de hoje)
+• Aportando R$ 450,00/mês líquidos de IR e inflação: ~18 anos
+
+Aposentadoria fica real quando você conquista uma conta de cada vez.
+Monte sua escada de contas grátis: https://luizcalebelobo-design.github.io/rumo-aos-juros/</pre>
+          <div class="post-actions">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="txt-S12-P3" aria-label="Copiar texto do post S12-P3">Copiar post</button>
+              <span class="tip" role="status"></span>
+            </span>
+            
+          </div>
+        </article></section>
+  </main>
+  <script>
+    (() => {
+      const KEY = 'rumo_juros_posts_done_v2';
+      let done = {};
+      try { done = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+      let onlyPending = false;
+      const cards = Array.from(document.querySelectorAll('.post-card'));
+      const doneCount = document.getElementById('done-count');
+      const toggleBtn = document.getElementById('toggle-pending');
+      function sync() {
+        let n = 0;
+        cards.forEach((c) => {
+          const checked = Boolean(done[c.dataset.postId]);
+          c.querySelector('.post-done').checked = checked;
+          c.classList.toggle('is-done', checked);
+          c.hidden = onlyPending && checked;
+          if (checked) n++;
+        });
+        doneCount.textContent = String(n);
+      }
+      cards.forEach((c) => {
+        const box = c.querySelector('.post-done');
+        box.addEventListener('change', () => {
+          done[box.dataset.id] = box.checked;
+          try { localStorage.setItem(KEY, JSON.stringify(done)); } catch {}
+          sync();
+        });
+      });
+      toggleBtn.addEventListener('click', () => {
+        onlyPending = !onlyPending;
+        toggleBtn.textContent = onlyPending ? 'Mostrar todos' : 'Mostrar só pendentes';
+        sync();
+      });
+
+      document.querySelectorAll('.btn-png').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          try {
+            const res = await fetch(btn.dataset.svg);
+            const svgText = await res.text();
+            const blob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement('canvas');
+              canvas.width = 1080; canvas.height = 1350;
+              canvas.getContext('2d').drawImage(img, 0, 0);
+              URL.revokeObjectURL(url);
+              const a = document.createElement('a');
+              a.download = btn.dataset.name;
+              a.href = canvas.toDataURL('image/png');
+              a.click();
+            };
+            img.src = url;
+          } catch {
+            alert('Para converter SVG em PNG aqui, abra o site via servidor local ou clique em "Abrir card" e exporte no Preview do Mac.');
+          }
+        });
+      });
+
+      const timers = new WeakMap();
+      let lastMsg = '';
+      function legacyCopy(text) {
+        const f = Object.assign(document.createElement('textarea'), { value: text });
+        f.setAttribute('readonly', '');
+        f.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+        document.body.append(f); f.select();
+        try { return document.execCommand('copy'); } finally { f.remove(); }
+      }
+      function report(btn, ok) {
+        const tip = btn.nextElementSibling;
+        clearTimeout(timers.get(btn));
+        btn.removeAttribute('data-copied'); btn.removeAttribute('data-failed');
+        let msg = ok ? 'Copiado!' : 'Falha';
+        if (msg === lastMsg) msg += '\u00A0';
+        lastMsg = msg;
+        btn.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        tip.textContent = msg;
+        timers.set(btn, setTimeout(() => {
+          btn.removeAttribute('data-copied'); btn.removeAttribute('data-failed'); tip.textContent = '';
+        }, 1800));
+      }
+      async function copy(btn, target) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(target.innerText.trim());
+          else if (!legacyCopy(target.innerText.trim())) throw new Error('fail');
+          report(btn, true);
+        } catch { report(btn, false); }
+      }
+      if ('CommandEvent' in window) {
+        document.addEventListener('command', (e) => { if (e.command === '--copy') copy(e.source, e.target); }, true);
+      } else {
+        document.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[command="--copy"]');
+          if (!btn) return;
+          const target = document.getElementById(btn.getAttribute('commandfor'));
+          if (target) copy(btn, target);
+        });
+      }
+      sync();
+    })();
+  </script>
+</body>
+</html>

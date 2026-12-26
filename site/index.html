@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>Rumo aos Juros — Simulador Líquido Real (IR + Inflação) e Escada de Contas</title>
+  <meta name="description" content="Diferente de calculadoras genéricas: desconta inflação E Imposto de Renda sobre o ganho nominal, compara +aporte vs +rentabilidade e mostra quando os juros pagam cada conta fixa. Grátis e sem cadastro.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">RJ</span>
+        <div>
+          <p class="brand-title">Rumo aos Juros</p>
+          <p class="brand-sub">Líquido de IR + inflação real · sem promessas mágicas</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Alternar tema claro e escuro">
+          <span class="theme-icon-light" aria-hidden="true">Escuro</span>
+          <span class="theme-icon-dark" aria-hidden="true">Claro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">A conta real da aposentadoria: já descontando IR e inflação</h1>
+      <p class="hero-copy">
+        Calculadoras comuns mostram só juros brutos e escondem quanto o <strong>Imposto de Renda sobre o ganho nominal</strong> e a <strong>inflação</strong> levam no longo prazo. Compare também se vale mais <strong>aumentar o aporte</strong> ou <strong>caçar +1% a.a.</strong>, e veja quando os juros pagam suas contas fixas.
+      </p>
+      <p class="disclaimer" role="note">
+        <strong>Aviso educacional:</strong> simulação matemática aproximada (IR incide sobre ganho nominal no resgate único; não inclui come-cotas semestral, IOF, taxas de gestão, isenções específicas de LCI/LCA/dividendos nem volatilidade). Não é recomendação de investimento (CVM).
+      </p>
+    </section>
+
+    <div class="tabs" data-tabs>
+      <div role="tablist" class="tablist" aria-label="Ferramentas financeiras">
+        <button type="button" role="tab" id="tab-simulador" aria-selected="true" tabindex="0">Líquido Real (pós-IR)</button>
+        <button type="button" role="tab" id="tab-duelo" aria-selected="false" tabindex="-1">Aporte vs. Taxa</button>
+        <button type="button" role="tab" id="tab-contas" aria-selected="false" tabindex="-1">Escada de Contas</button>
+        <button type="button" role="tab" id="tab-meta" aria-selected="false" tabindex="-1">Quanto Aportar</button>
+      </div>
+
+      <!-- ABA 1: SIMULADOR LÍQUIDO REAL -->
+      <div role="tabpanel" id="panel-simulador" aria-labelledby="tab-simulador" class="tabpanel">
+        <div class="panel-inner">
+          <div class="calc-grid">
+            <form class="card form-card" id="form-simulador" novalidate>
+              <h2>Seus números</h2>
+
+              <div class="field">
+                <label for="sim-initial">Patrimônio inicial (R$)</label>
+                <input id="sim-initial" type="number" min="0" step="100" value="1000" inputmode="decimal">
+              </div>
+
+              <div class="field">
+                <label for="sim-monthly">Aporte mensal (R$)</label>
+                <input id="sim-monthly" type="number" min="0" step="50" value="500" inputmode="decimal">
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="sim-nominal">Taxa nominal (% a.a.)</label>
+                  <input id="sim-nominal" type="number" min="0" max="40" step="0.1" value="10" inputmode="decimal">
+                </div>
+                <div class="field">
+                  <label for="sim-inflation">Inflação (% a.a.)</label>
+                  <input id="sim-inflation" type="number" min="0" max="30" step="0.1" value="4.5" inputmode="decimal">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="sim-tax">IR no resgate (%)</label>
+                  <input id="sim-tax" type="number" min="0" max="35" step="0.5" value="15" inputmode="decimal">
+                  <small>15% p/ > 720 dias; use 0% p/ isentos.</small>
+                </div>
+                <div class="field">
+                  <label for="sim-swr">Retirada anual (%)</label>
+                  <input id="sim-swr" type="number" min="1" max="12" step="0.1" value="4" inputmode="decimal">
+                  <small>Ex.: 4% a.a. ≈ 0,33%/mês.</small>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="sim-years">Prazo: <output id="sim-years-out" for="sim-years">25</output> anos</label>
+                <input id="sim-years" type="range" min="1" max="40" step="1" value="25">
+              </div>
+            </form>
+
+            <div class="results-col">
+              <div class="kpi-grid" aria-live="polite">
+                <article class="kpi">
+                  <p class="kpi-label">Patrimônio líquido real</p>
+                  <p class="kpi-value accent" id="kpi-net-real">R$ 0,00</p>
+                  <p class="kpi-sub" id="kpi-income-real">Renda mensal: R$ 0,00</p>
+                </article>
+                <article class="kpi">
+                  <p class="kpi-label">Bruto nominal ("de vitrine")</p>
+                  <p class="kpi-value" id="kpi-gross-nom">R$ 0,00</p>
+                  <p class="kpi-sub" id="kpi-ir-paid">IR nominal est.: R$ 0,00</p>
+                </article>
+                <article class="kpi">
+                  <p class="kpi-label">Bruto real (sem IR)</p>
+                  <p class="kpi-value" id="kpi-gross-real">R$ 0,00</p>
+                  <p class="kpi-sub" id="kpi-real-rate">Taxa real bruta: —</p>
+                </article>
+                <article class="kpi">
+                  <p class="kpi-label">Total saído do bolso</p>
+                  <p class="kpi-value" id="kpi-contributed">R$ 0,00</p>
+                  <p class="kpi-sub" id="kpi-ir-drag">Perda p/ IR (em hoje): R$ 0,00</p>
+                </article>
+              </div>
+
+              <div class="card chart-card">
+                <div class="chart-head">
+                  <h2>Líquido real vs. bruto real vs. aportes</h2>
+                  <div class="legend" aria-hidden="true">
+                    <span><i class="dot dot-total"></i>Líquido real (pós-IR)</span>
+                    <span><i class="dot dot-gross"></i>Bruto real</span>
+                    <span><i class="dot dot-contrib"></i>Aportado</span>
+                  </div>
+                </div>
+                <div id="chart-container" class="chart-box" role="img" aria-label="Gráfico comparando patrimônio líquido real, bruto real e total aportado"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card table-card">
+            <div class="table-card-head">
+              <h2 id="sim-table-caption">Evolução ano a ano (nominal vs. líquido real)</h2>
+              <div class="table-actions">
+                <button type="button" id="btn-card-sim" class="btn btn-primary">Baixar Card PNG (1080×1350)</button>
+                <button type="button" id="btn-export-csv" class="btn btn-secondary">Baixar CSV grátis</button>
+              </div>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="sim-table-caption" class="table-wrapper">
+              <table id="sim-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Ano</th>
+                    <th scope="col">Aportado</th>
+                    <th scope="col">Bruto nominal</th>
+                    <th scope="col">IR nominal</th>
+                    <th scope="col">Líquido real</th>
+                    <th scope="col">Renda/mês real</th>
+                  </tr>
+                </thead>
+                <tbody id="sim-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 2: DUELO APORTE VS TAXA -->
+      <div role="tabpanel" id="panel-duelo" aria-labelledby="tab-duelo" class="tabpanel" hidden>
+        <div class="panel-inner">
+          <div class="calc-grid">
+            <form class="card form-card" id="form-duelo" novalidate>
+              <h2>O duelo que gurus ignoram</h2>
+              <p class="hero-copy small-copy">
+                Usa o mesmo capital inicial, aporte, taxa, inflação, IR e prazo da primeira aba. Ajuste apenas os incrementos abaixo:
+              </p>
+              <div class="field">
+                <label for="duel-extra-pmt">Aumentar o aporte em (+R$/mês)</label>
+                <input id="duel-extra-pmt" type="number" min="10" step="50" value="200" inputmode="decimal">
+              </div>
+              <div class="field">
+                <label for="duel-extra-rate">Ou conseguir taxa maior em (+% a.a.)</label>
+                <input id="duel-extra-rate" type="number" min="0.1" step="0.1" value="1.0" inputmode="decimal">
+              </div>
+              <div class="verdict-box" id="duel-verdict" aria-live="polite"></div>
+            </form>
+
+            <div class="results-col">
+              <div class="kpi-grid" aria-live="polite">
+                <article class="kpi">
+                  <p class="kpi-label">Com +aporte mensal (líquido real)</p>
+                  <p class="kpi-value accent" id="duel-kpi-contrib">R$ 0,00</p>
+                  <p class="kpi-sub" id="duel-kpi-contrib-sub">—</p>
+                </article>
+                <article class="kpi">
+                  <p class="kpi-label">Com +taxa anual (líquido real)</p>
+                  <p class="kpi-value" id="duel-kpi-rate">R$ 0,00</p>
+                  <p class="kpi-sub" id="duel-kpi-rate-sub">—</p>
+                </article>
+              </div>
+              <div class="card chart-card">
+                <div class="chart-head">
+                  <h2>Quem vence ao longo dos anos?</h2>
+                  <div class="legend" aria-hidden="true">
+                    <span><i class="dot dot-total"></i>+Aporte mensal</span>
+                    <span><i class="dot dot-gross"></i>+Taxa anual</span>
+                  </div>
+                </div>
+                <div id="duel-chart-container" class="chart-box" role="img" aria-label="Gráfico comparando aumentar aporte versus aumentar rentabilidade"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 3: ESCADA DE CONTAS PAGAS -->
+      <div role="tabpanel" id="panel-contas" aria-labelledby="tab-contas" class="tabpanel" hidden>
+        <div class="panel-inner">
+          <div class="card">
+            <h2>Quando os juros pagam cada conta sua (em valores de hoje)</h2>
+            <p class="hero-copy">
+              Troque os valores das contas pela sua realidade. O cálculo usa os parâmetros líquidos de IR e inflação da primeira aba.
+            </p>
+            <div class="bills-inputs" id="bills-inputs"></div>
+            <div class="milestones-list" id="milestones-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 4: QUANTO APORTAR -->
+      <div role="tabpanel" id="panel-meta" aria-labelledby="tab-meta" class="tabpanel" hidden>
+        <div class="panel-inner">
+          <div class="calc-grid">
+            <form class="card form-card" id="form-meta" novalidate>
+              <h2>Defina sua meta</h2>
+              <div class="field">
+                <label for="meta-income">Renda passiva mensal desejada (R$ hoje)</label>
+                <input id="meta-income" type="number" min="100" step="100" value="3000" inputmode="decimal">
+              </div>
+              <div class="field">
+                <label for="meta-initial">Já tem investido hoje (R$)</label>
+                <input id="meta-initial" type="number" min="0" step="500" value="1000" inputmode="decimal">
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="meta-years">Prazo (anos)</label>
+                  <input id="meta-years" type="number" min="1" max="50" step="1" value="25" inputmode="numeric">
+                </div>
+                <div class="field">
+                  <label for="meta-swr">Retirada (% a.a.)</label>
+                  <input id="meta-swr" type="number" min="1" max="12" step="0.1" value="4" inputmode="decimal">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="meta-nominal">Taxa nominal (% a.a.)</label>
+                  <input id="meta-nominal" type="number" min="0" max="40" step="0.1" value="10" inputmode="decimal">
+                </div>
+                <div class="field">
+                  <label for="meta-inflation">Inflação (% a.a.)</label>
+                  <input id="meta-inflation" type="number" min="0" max="30" step="0.1" value="4.5" inputmode="decimal">
+                </div>
+              </div>
+              <hr class="divider">
+              <h3>Reserva de emergência</h3>
+              <div class="field-row">
+                <div class="field">
+                  <label for="res-expense">Gasto fixo mensal (R$)</label>
+                  <input id="res-expense" type="number" min="0" step="100" value="2500" inputmode="decimal">
+                </div>
+                <div class="field">
+                  <label for="res-months">Meses de segurança</label>
+                  <input id="res-months" type="number" min="1" max="24" step="1" value="6" inputmode="numeric">
+                </div>
+              </div>
+            </form>
+
+            <div class="results-col">
+              <div class="kpi-grid" aria-live="polite">
+                <article class="kpi">
+                  <p class="kpi-label">Patrimônio-alvo necessário</p>
+                  <p class="kpi-value" id="meta-kpi-target">R$ 0,00</p>
+                  <p class="kpi-sub">em valores de hoje</p>
+                </article>
+                <article class="kpi">
+                  <p class="kpi-label">Aporte mensal necessário (bruto real)</p>
+                  <p class="kpi-value accent" id="meta-kpi-pmt">R$ 0,00</p>
+                  <p class="kpi-sub" id="meta-kpi-rate">Taxa real: —</p>
+                </article>
+                <article class="kpi">
+                  <p class="kpi-label">Reserva de emergência</p>
+                  <p class="kpi-value" id="res-kpi-target">R$ 0,00</p>
+                  <p class="kpi-sub">manter em liquidez diária</p>
+                </article>
+                <article class="kpi">
+                  <p class="kpi-label">Proporção juros / aporte</p>
+                  <p class="kpi-value" id="meta-kpi-ratio">—</p>
+                  <p class="kpi-sub">quanto o tempo trabalha por você</p>
+                </article>
+              </div>
+              <div class="card note-card">
+                <h3>Resumo pronto para anotar</h3>
+                <div class="copy-block">
+                  <pre id="meta-summary" class="summary-pre"></pre>
+                  <span class="copy">
+                    <button type="button" class="copy-button" command="--copy" commandfor="meta-summary" aria-label="Copiar resumo da meta">Copiar</button>
+                    <span class="tip" role="status"></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="card product-card" aria-labelledby="kit-title">
+      <div>
+        <p class="eyebrow">Planilha offline + validação</p>
+        <h2 id="kit-title">Kit Independência Financeira BR (.xlsx — 5 abas)</h2>
+        <p>
+          Inclui Resumo/Metas com <strong>IR regressivo</strong>, Simulação de 30 anos com gráfico, Controle Mensal de 24 meses, Comparativo de Prazo e <strong>Escada de Contas Pagas</strong>.
+        </p>
+      </div>
+      <div class="product-actions">
+        <a id="kit-cta" class="btn btn-primary" href="#kit-info">Quero o Kit / Lista de Espera</a>
+        <p class="product-meta" id="kit-meta">Configure <code>checkoutUrl</code> ou <code>waitlistUrl</code> (Google Forms grátis) em <code>site/app.js</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Rumo aos Juros · Simulação educacional líquida de IR aproximado e inflação · Não recomenda compra ou venda de ativos.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

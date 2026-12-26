@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <rect width="1080" height="1350" fill="#0f172a"/>
+  <rect width="1080" height="20" fill="#10b981"/>
+  <text x="84" y="130" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="34" font-weight="700">A CONTA QUE BANCOS ESCONDEM</text>
+  <text x="84" y="255" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="58" font-weight="800">R$ 300,00/mês por 20 anos</text>
+  <text x="84" y="330" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="54" font-weight="800"></text>
+
+  <rect x="84" y="450" width="912" height="210" rx="22" fill="#1e293b"/>
+  <text x="128" y="518" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="30" font-weight="600">BRUTO NOMINAL (DE VITRINE)</text>
+  <text x="128" y="608" fill="#fbbf24" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="68" font-weight="800">R$ 215.477,77</text>
+
+  <rect x="84" y="700" width="912" height="210" rx="22" fill="#1e293b"/>
+  <text x="128" y="768" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="30" font-weight="600">LÍQUIDO REAL (PÓS-IR + INFLAÇÃO)</text>
+  <text x="128" y="858" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="68" font-weight="800">R$ 80.422,51</text>
+
+  <text x="84" y="1065" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="34">IR nominal est.: -R$ 21.521,67 (15% sobre lucro)</text>
+  <text x="84" y="1240" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24">Simulação educacional hipotética. Não é recomendação de investimento.</text>
+</svg>

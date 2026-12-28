@@ -2,7 +2,7 @@
 
 > Poste manualmente 1 peça por dia útil (Seg/Qua/Sex).
 
-## S01-P1 · 2026-12-28 · Duelo Aporte vs Taxa
+## S01-P1 · 2027-01-04 · Duelo Aporte vs Taxa
 **+R$ 150,00/mês vs +1% a.a. (10 anos)**
 
 ```text
@@ -17,7 +17,7 @@ Nos primeiros anos, sua energia rende mais aumentando renda/aporte do que caçan
 Faça o duelo com seus números: https://luizcalebelobo-design.github.io/rumo-aos-juros/
 ```
 
-## S01-P2 · 2026-12-30 · Bruto vs Líquido Real
+## S01-P2 · 2027-01-06 · Bruto vs Líquido Real
 **R$ 300,00/mês por 20 anos: vitrine vs realidade**
 
 ```text
@@ -32,7 +32,7 @@ Planeje sua aposentadoria em reais de hoje, não em número inflado.
 Simulador grátis (líquido de IR + inflação): https://luizcalebelobo-design.github.io/rumo-aos-juros/
 ```
 
-## S01-P3 · 2027-01-01 · Escada de Contas
+## S01-P3 · 2027-01-08 · Escada de Contas
 **Quanto para os juros pagarem: Internet + celular**
 
 ```text
